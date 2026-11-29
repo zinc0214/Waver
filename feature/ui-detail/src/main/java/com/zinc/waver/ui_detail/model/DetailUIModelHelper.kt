@@ -26,6 +26,7 @@ fun bucketDetailResponseToUiModel(
     isMine: Boolean,
     writerId: String?
 ): BucketDetailUiInfo {
+    val isMineFromServer = bucketInfo.isMine.isYes()
 
     val writerProfileInfoUi = DetailDescType.WriterProfileInfoUi(
         profileImage = profileInfo.imgUrl,
@@ -48,7 +49,7 @@ fun bucketDetailResponseToUiModel(
         ),
         isScrap = bucketInfo.scrapYn.isYes(),
         status = if (bucketInfo.status == DetailInfo.CompleteStatus.PROGRESS) BucketStatus.PROGRESS else BucketStatus.COMPLETE,
-        isMine = isMine
+        isMine = isMineFromServer
     )
 
     val togetherInfo = bucketInfo.friendStatusList?.takeIf { it.isNotEmpty() }?.let { friends ->
@@ -93,7 +94,7 @@ fun bucketDetailResponseToUiModel(
         memoInfo = if (bucketInfo.memo.isNullOrEmpty()) null else DetailDescType.MemoInfo(bucketInfo.memo!!),
         commentInfo = commentInfo,
         togetherInfo = togetherInfo,
-        isMine = isMine,
+        isMine = isMineFromServer,
         isDone = bucketInfo.status == DetailInfo.CompleteStatus.COMPLETE,
         isLike = bucketInfo.isLike.isYes()
     )

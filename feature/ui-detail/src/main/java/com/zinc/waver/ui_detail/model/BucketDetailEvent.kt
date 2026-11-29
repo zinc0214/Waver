@@ -38,6 +38,9 @@ sealed interface OpenBucketDetailInternalEvent {
     // 버킷 달성 횟수 수정
     data class ShowUpdateGoalCountDialog(val count: Int) : OpenBucketDetailInternalEvent
 
+    // 함께하는 버킷리스트 나가기 확인
+    data object ShowLeaveBucketDialog : OpenBucketDetailInternalEvent
+
     // 버킷 우측상단 옵션선택
     sealed interface BucketMore : OpenBucketDetailInternalEvent {
         data class My(val event: MyBucketMoreMenuEvent) : BucketMore
@@ -69,6 +72,9 @@ sealed interface OpenBucketDetailInternalEvent {
 
         // 버킷 삭제
         data object DeleteBucket : ViewModelEvent
+
+        // 함께하는 버킷리스트 나가기
+        data object LeaveBucket : ViewModelEvent
     }
 
 }

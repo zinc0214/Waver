@@ -12,6 +12,7 @@
     <string name="edit">Edit</string>
     <string name="edit2">Edit</string>
     <string name="delete">Delete</string>
+    <string name="leave">Leave</string>
     <string name="next">Next</string>
     <string name="countChange">Change Completion Count</string>
     <string name="selected">Select Button</string>
@@ -91,6 +92,8 @@
     <string name="loadBucketFail">Failed to load bucket list</string>
     <string name="achieveBucketFail">Failed to complete bucket list</string>
     <string name="togetherImageDesc">Shared Bucket List</string>
+    <string name="leaveBucketList">Leave Bucket List</string>
+    <string name="leaveBucketDialogMessage">If you leave this bucket list, you will no longer be able to participate in it.</string>
 
     <!-- Ad ID -->
     <string name="writeAdId" translatable="false">ca-app-pub-7493874486999773/1437019991</string>

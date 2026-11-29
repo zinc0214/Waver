@@ -13,6 +13,7 @@ import com.zinc.domain.usecases.detail.DeleteBucketComment
 import com.zinc.domain.usecases.detail.DeleteMyBucket
 import com.zinc.domain.usecases.detail.GoalCountUpdate
 import com.zinc.domain.usecases.detail.HideBucketComment
+import com.zinc.domain.usecases.detail.LeaveBucket
 import com.zinc.domain.usecases.detail.LoadBucketDetail
 import com.zinc.domain.usecases.detail.LoadFriends
 import com.zinc.domain.usecases.detail.LoadProfileInfo
@@ -39,6 +40,7 @@ class DetailViewModel @Inject constructor(
     private val saveBucketLike: SaveBucketLike,
     private val hideBucketComment: HideBucketComment,
     private val deleteMyBucket: DeleteMyBucket,
+    private val leaveBucket: LeaveBucket,
     private val loadFriends: LoadFriends,
 ) : CommonViewModel() {
 
@@ -122,6 +124,18 @@ class DetailViewModel @Inject constructor(
         viewModelScope.launch(ceh(_loadFail, DetailLoadFailStatus.LoadFail)) {
             val response = deleteMyBucket(bucketId!!)
             Log.e("ayhan", "comment hide $response")
+            if (response.success) {
+                _goToBack.value = true
+            } else {
+                _loadFail.value = DetailLoadFailStatus.LoadFail
+            }
+        }
+    }
+
+    fun leaveBucket() {
+        viewModelScope.launch(ceh(_loadFail, DetailLoadFailStatus.LoadFail)) {
+            val response = leaveBucket(bucketId!!)
+            Log.e("ayhan", "leave bucket $response")
             if (response.success) {
                 _goToBack.value = true
             } else {

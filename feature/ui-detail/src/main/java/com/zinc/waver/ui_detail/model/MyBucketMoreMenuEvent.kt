@@ -10,4 +10,5 @@ interface MyBucketMoreMenuEvent {
 interface OtherBucketMenuEvent {
     object GoToBlock : OtherBucketMenuEvent
     object GoToReport : OtherBucketMenuEvent
+    object GoToLeave : OtherBucketMenuEvent
 }

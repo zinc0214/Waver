@@ -12,6 +12,7 @@
     <string name="edit">수정</string>
     <string name="edit2">편집</string>
     <string name="delete">삭제</string>
+    <string name="leave">나가기</string>
     <string name="next">다음</string>
     <string name="countChange">완료횟수변경</string>
     <string name="selected">선택 버튼</string>
@@ -94,6 +95,8 @@
     <string name="loadBucketFail">버킷리스트 로드 실패</string>
     <string name="achieveBucketFail">버킷리스트 달성 실패</string>
     <string name="togetherImageDesc">함께하는 버킷리스트</string>
+    <string name="leaveBucketList">버킷리스트 나가기</string>
+    <string name="leaveBucketDialogMessage">버킷리스트를 나가면 해당 버킷리스트를 함께 할 수 없습니다.</string>
 
     <!-- 뱃지 -->
     <string name="badgeAchieveText">뱃지 챌린지 달성!</string>

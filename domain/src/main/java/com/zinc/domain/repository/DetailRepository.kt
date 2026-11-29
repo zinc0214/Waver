@@ -13,4 +13,5 @@ interface DetailRepository {
     suspend fun deleteBucketComment(id: String): CommonResponse
     suspend fun hideBucketComment(id: String): CommonResponse
     suspend fun deleteMyBucket(id: String): CommonResponse
+    suspend fun leaveBucket(id: String): CommonResponse
 }

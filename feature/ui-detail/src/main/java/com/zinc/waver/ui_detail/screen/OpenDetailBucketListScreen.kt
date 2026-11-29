@@ -45,14 +45,18 @@ import com.zinc.waver.model.DetailAppBarClickEvent
 import com.zinc.waver.model.DetailClickEvent
 import com.zinc.waver.model.DetailDescType
 import com.zinc.waver.model.DetailLoadFailStatus
+import com.zinc.waver.model.DialogButtonInfo
 import com.zinc.waver.model.ReportInfo
 import com.zinc.waver.model.ReportType
 import com.zinc.waver.model.SuccessButtonInfo
 import com.zinc.waver.model.WriteCategoryInfo
 import com.zinc.waver.model.WriteOpenType
+import com.zinc.waver.ui.design.theme.Gray7
+import com.zinc.waver.ui.design.theme.Main4
 import com.zinc.waver.ui.design.util.Keyboard
 import com.zinc.waver.ui.design.util.keyboardAsState
 import com.zinc.waver.ui.presentation.component.dialog.ApiFailDialog
+import com.zinc.waver.ui.presentation.component.dialog.CommonDialogView
 import com.zinc.waver.ui.util.WaverLoading
 import com.zinc.waver.ui_common.R
 import com.zinc.waver.ui_detail.component.CommentEditView
@@ -165,6 +169,10 @@ fun OpenDetailBucketListScreen(
 
                 OpenBucketDetailInternalEvent.ViewModelEvent.DeleteBucket -> {
                     viewModel.deleteMyBucket()
+                }
+
+                OpenBucketDetailInternalEvent.ViewModelEvent.LeaveBucket -> {
+                    viewModel.leaveBucket()
                 }
             }
 
@@ -479,6 +487,10 @@ private fun handleMoreEvent(
                     )
                     updateInternalEvent(OpenBucketDetailInternalEvent.ReportBucket(reportInfo))
                 }
+
+                is OtherBucketMenuEvent.GoToLeave -> {
+                    updateInternalEvent(OpenBucketDetailInternalEvent.ShowLeaveBucketDialog)
+                }
             }
         }
     }
@@ -535,6 +547,27 @@ private fun ShowOptionEvent(
                     }
                 }
             }
+        }
+
+        OpenBucketDetailInternalEvent.ShowLeaveBucketDialog -> {
+            CommonDialogView(
+                message = stringResource(id = R.string.leaveBucketDialogMessage),
+                dismissAvailable = false,
+                leftButtonInfo = DialogButtonInfo(
+                    text = R.string.cancel,
+                    color = Gray7
+                ),
+                rightButtonInfo = DialogButtonInfo(
+                    text = R.string.leave,
+                    color = Main4
+                ),
+                leftButtonEvent = {
+                    updateInternalEvent(OpenBucketDetailInternalEvent.None)
+                },
+                rightButtonEvent = {
+                    updateInternalEvent(OpenBucketDetailInternalEvent.ViewModelEvent.LeaveBucket)
+                }
+            )
         }
 
         OpenBucketDetailInternalEvent.CommentTagListDialog -> TODO()

@@ -57,4 +57,9 @@ internal class DetailRepositoryImpl @Inject constructor(
     override suspend fun deleteMyBucket(id: String): CommonResponse {
         return waverApi.deleteMyBucket(id)
     }
+
+    override suspend fun leaveBucket(id: String): CommonResponse {
+        // TODO: 서버에 버킷리스트 나가기 API가 추가되면 waverApi.leaveBucket(id)로 교체
+        TODO("버킷리스트 나가기 API 미구현")
+    }
 }
