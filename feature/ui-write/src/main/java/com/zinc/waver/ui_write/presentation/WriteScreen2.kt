@@ -130,6 +130,12 @@ fun WriteScreen2(
         }
     }
 
+    LaunchedEffect(selectedFriends.value) {
+        if (!selectedFriends.value.isNullOrEmpty() && selectedOpenType.value == WriteOpenType.PRIVATE) {
+            selectedOpenType.value = WriteOpenType.FRIENDS_OPEN
+        }
+    }
+
     LaunchedEffect(userLimitInfoAsState, premiumHintAsState) {
         val hasPremiumAccess = premiumHintAsState || (userLimitInfoAsState?.isPremium == true)
         canUseTogether =
@@ -252,12 +258,18 @@ fun WriteScreen2(
 
             if (optionScreenShow == WriteOptionsType2.OPEN) {
                 SelectOpenTypePopup(
-                    isPrivateAvailable = selectedFriends.value.isNullOrEmpty(),
+                    hasSelectedFriends = !selectedFriends.value.isNullOrEmpty(),
                     onDismissRequest = {
                         optionScreenShow = null
                     },
                     typeSelected = {
-                        if (selectedFriends.value.isNullOrEmpty() && it == WriteOpenType.FRIENDS_OPEN) {
+                        if (!selectedFriends.value.isNullOrEmpty() && it == WriteOpenType.PRIVATE) {
+                            Toast.makeText(
+                                context,
+                                R.string.optionIfFriendsNotEmptyOpenPrivateDetect,
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        } else if (selectedFriends.value.isNullOrEmpty() && it == WriteOpenType.FRIENDS_OPEN) {
                             Toast.makeText(
                                 context,
                                 R.string.optionIfHasNoFriends,

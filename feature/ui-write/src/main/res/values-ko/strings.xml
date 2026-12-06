@@ -15,7 +15,7 @@
     <string name="optionCalendarSelect">달력으로 선택하기</string>
     <string name="optionOpenType">공개설정</string>
     <string name="optionOpenTypePublic">전체공개</string>
-    <string name="optionOpenTypeFriends">친구에게만 공개</string>
+    <string name="optionOpenTypeFriends">함께하는 친구에게만 공개</string>
     <string name="optionOpenTypePrivate">비공개</string>
     <string name="optionScrap">스크랩</string>
     <string name="optionScrapInfoDesc">스크랩이란?</string>
@@ -23,7 +23,7 @@
     <string name="optionScrapNotAvailable">버킷리스트를 공개로 설정해주세요</string>
     <string name="optionIfFriendsNotEmptyOpenPrivateDetect">함께할 친구가 있다면 버킷리스트를 비공개로 설정할 수 없어요</string>
     <string name="addBucketListSucceed">버킷리스트가 등록되었어요</string>
-    <string name="optionIfHasNoFriends">함께할 친구가 없습니다.</string>
+    <string name="optionIfHasNoFriends">함께하는 친구가 있을 때만 사용할 수 있어요.</string>
 
     <string name="confirmBackTitle">입력한 내용이 저장되지 않아요.\n작성을 취소할까요?</string>
     <string name="confirmBackLeftButton">유지</string>

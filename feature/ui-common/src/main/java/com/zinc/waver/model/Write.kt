@@ -189,7 +189,7 @@ private fun parseOpenType(openType: WriteOpenType): ExposureStatus {
     return when (openType) {
         WriteOpenType.PUBLIC -> ExposureStatus.PUBLIC
         WriteOpenType.PRIVATE -> ExposureStatus.PRIVATE
-        WriteOpenType.FRIENDS_OPEN -> ExposureStatus.FOLLOWER
+        WriteOpenType.FRIENDS_OPEN -> ExposureStatus.PARTICIPANTS
     }
 }
 

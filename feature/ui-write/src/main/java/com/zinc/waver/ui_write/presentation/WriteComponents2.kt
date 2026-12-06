@@ -516,7 +516,7 @@ fun WriteScrapOptionView(
 
 @Composable
 fun SelectOpenTypePopup(
-    isPrivateAvailable: Boolean,
+    hasSelectedFriends: Boolean,
     onDismissRequest: () -> Unit,
     typeSelected: (WriteOpenType) -> Unit
 ) {
@@ -573,7 +573,7 @@ fun SelectOpenTypePopup(
                     fontSize = 14.sp
                 )
 
-                if (isPrivateAvailable) {
+                if (!hasSelectedFriends) {
                     MyText(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -594,7 +594,7 @@ fun SelectOpenTypePopup(
 @Preview
 @Composable
 private fun SelectOpenTypePopupPreview() {
-    SelectOpenTypePopup(true, {}) {
+    SelectOpenTypePopup(false, {}) {
 
     }
 }

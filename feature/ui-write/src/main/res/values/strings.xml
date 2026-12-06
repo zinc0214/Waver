@@ -15,7 +15,7 @@
     <string name="optionCalendarSelect">Select with calendar</string>
     <string name="optionOpenType">Privacy Settings</string>
     <string name="optionOpenTypePublic">Public</string>
-    <string name="optionOpenTypeFriends">Friends only</string>
+    <string name="optionOpenTypeFriends">Visible to participating friends only</string>
     <string name="optionOpenTypePrivate">Private</string>
     <string name="optionScrap">Scrap</string>
     <string name="optionScrapInfoDesc">What is Scrap?</string>
@@ -23,7 +23,7 @@
     <string name="optionScrapNotAvailable">Please set the bucket list to public</string>
     <string name="optionIfFriendsNotEmptyOpenPrivateDetect">You can\'t make this private if you have friends added</string>
     <string name="addBucketListSucceed">Bucket list added</string>
-    <string name="optionIfHasNoFriends">No friends added</string>
+    <string name="optionIfHasNoFriends">This is available only when participating friends are selected</string>
 
     <string name="confirmBackTitle">Your input won’t be saved.\nDo you want to cancel?</string>
     <string name="confirmBackLeftButton">Keep writing</string>

@@ -25,7 +25,7 @@ enum class BucketType {
 
 enum class ExposureStatus {
     PUBLIC,
-    FOLLOWER,
+    PARTICIPANTS,
     PRIVATE
 }
 

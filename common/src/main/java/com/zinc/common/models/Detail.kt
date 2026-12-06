@@ -39,7 +39,7 @@ data class DetailInfo(
 
 
     enum class ExposureStatus {
-        PUBLIC, FOLLOWER, PRIVATE
+        PUBLIC, PARTICIPANTS, FOLLOWER, PRIVATE
     }
 
     @Serializable
