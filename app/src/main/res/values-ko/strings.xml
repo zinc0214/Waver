@@ -20,7 +20,7 @@
     <!--타이틀 디스크립션-->
     <string name="my">마이</string>
     <string name="feed">피드</string>
-    <string name="search">검섹</string>
+    <string name="search">검색</string>
     <string name="appMore">더보기</string>
     <string name="write">버킷리스트 추가</string>
     <string name="titleLeftDesc">뒤로가기</string>
@@ -33,7 +33,7 @@
 
     <!-- 웰컴 팝업 -->
     <string name="welcomePopupTitle">웨이버에 오신 걸 환영해요 🎉</string>
-    <string name="welcomePopupDescription">버킷리스트 공유 함께 올수록\n나만의 이야기를 담은 뱃지가 하나씩 생겨요</string>
+    <string name="welcomePopupDescription">버킷리스트를 함께 공유할수록\n나만의 이야기를 담은 뱃지가 하나씩 생겨요</string>
     <string name="welcomePopupNegativeButton">뱃지 보러가기</string>
     <string name="welcomePopupPositiveButton">시작하기</string>
 
