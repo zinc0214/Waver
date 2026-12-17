@@ -237,12 +237,28 @@ fun DetailInfo.toUpdateUiModel(
     bucketId = this.id,
     title = this.title,
     options = getOptions(imagesList),
-    writeOpenType = WriteOpenType.PUBLIC, // TODO : 서버
+    writeOpenType = this.exposureStatus.toWriteOpenType(),
     keyWord = keywords.map { it -> WriteKeyWord(it.code.orEmpty(), it.name) },
-    tagFriends = emptyList(), // TODO : 서버
+    tagFriends = friendStatusList?.map {
+        WriteFriend(
+            id = it.id,
+            imageUrl = it.imgUrl,
+            nickname = it.name
+        )
+    }.orEmpty(),
     isScrapUsed = this.scrapYn.isYes(),
     isForUpdate = true
 )
+
+private fun DetailInfo.ExposureStatus.toWriteOpenType(): WriteOpenType {
+    return when (this) {
+        DetailInfo.ExposureStatus.PUBLIC,
+        DetailInfo.ExposureStatus.FOLLOWER -> WriteOpenType.PUBLIC
+
+        DetailInfo.ExposureStatus.PARTICIPANTS -> WriteOpenType.FRIENDS_OPEN
+        DetailInfo.ExposureStatus.PRIVATE -> WriteOpenType.PRIVATE
+    }
+}
 
 private fun DetailInfo.getOptions(imagesList: List<LoadedImageInfo>): List<WriteOption1Info> {
     val optionsList = mutableListOf<WriteOption1Info>()

@@ -30,6 +30,8 @@ fun List<BucketInfoSimple>.parseToUI(): List<UIBucketInfoSimple> {
 }
 
 fun BucketInfoSimple.parseToUI(): UIBucketInfoSimple {
+    // Gson 역직렬화 시 non-null 필드라도 null 이 들어올 수 있어 기본값으로 방어한다.
+    val safeExposureStatus = (this.exposureStatus as ExposureStatus?) ?: ExposureStatus.PUBLIC
     return UIBucketInfoSimple(
         id = this.id,
         title = this.title,
@@ -37,7 +39,7 @@ fun BucketInfoSimple.parseToUI(): UIBucketInfoSimple {
         goalCount = this.goalCount,
         dDay = this.dDay,
         status = this.status,
-        exposureStatues = this.exposureStatus,
+        exposureStatues = safeExposureStatus,
         bucketType = this.bucketType
     )
 }
