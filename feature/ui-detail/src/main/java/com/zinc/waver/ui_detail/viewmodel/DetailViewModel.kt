@@ -18,6 +18,7 @@ import com.zinc.domain.usecases.detail.LoadBucketDetail
 import com.zinc.domain.usecases.detail.LoadFriends
 import com.zinc.domain.usecases.detail.LoadProfileInfo
 import com.zinc.domain.usecases.my.AchieveMyBucket
+import com.zinc.datastore.login.PreferenceDataStoreModule
 import com.zinc.waver.model.BucketDetailUiInfo
 import com.zinc.waver.model.CommentMentionInfo
 import com.zinc.waver.model.DetailLoadFailStatus
@@ -27,6 +28,7 @@ import com.zinc.waver.util.SingleLiveEvent
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 
 @HiltViewModel
@@ -42,6 +44,7 @@ class DetailViewModel @Inject constructor(
     private val deleteMyBucket: DeleteMyBucket,
     private val leaveBucket: LeaveBucket,
     private val loadFriends: LoadFriends,
+    private val preferenceDataStoreModule: PreferenceDataStoreModule,
 ) : CommonViewModel() {
 
     private val _bucketBucketDetailUiInfo = MutableLiveData<BucketDetailUiInfo>()
@@ -65,10 +68,13 @@ class DetailViewModel @Inject constructor(
     private var bucketId: String? = null
     private var writerId: String? = null
     private var isMine: Boolean? = true
+    private var currentUserId: String = ""
 
     fun loadInitData(bucketId: String, writerId: String?, isMine: Boolean) {
         _loadFail.value = null
         viewModelScope.launch(ceh(_loadFail, DetailLoadFailStatus.LoadFail)) {
+            currentUserId = preferenceDataStoreModule.loadUserIdKey.first()
+
             val job1 = launch { getBucketDetail(bucketId, writerId, isMine) }
             val job2 = launch { getValidMentionList() }
 
@@ -170,13 +176,25 @@ class DetailViewModel @Inject constructor(
             Log.e("ayhan", "getBucketDetail: $bucketDetailData , $profileInfo")
 
             _bucketBucketDetailUiInfo.value =
-                bucketDetailResponseToUiModel(bucketDetailData, profileInfo, isMine, writerId)
+                bucketDetailResponseToUiModel(
+                    bucketInfo = bucketDetailData,
+                    profileInfo = profileInfo,
+                    navigatedIsMine = isMine,
+                    writerId = writerId,
+                    currentUserId = currentUserId
+                )
             _showLoading.value = false
         }
     }
 
     private suspend fun getBucketDetailData(id: String, isMine: Boolean) {
         bucketDetailData = loadBucketDetail(id, isMine).data
+        Log.i(
+            "DetailApi",
+            "bucketId=${bucketDetailData.id}, ownerId=${bucketDetailData.userId}, " +
+                "isMineFromApi=${bucketDetailData.isMine}, myUserId=$currentUserId, " +
+                "friendIds=${bucketDetailData.friendStatusList.orEmpty().map { it.id }}"
+        )
     }
 
     private suspend fun getProfileInfo(writerId: String?, isMine: Boolean) {

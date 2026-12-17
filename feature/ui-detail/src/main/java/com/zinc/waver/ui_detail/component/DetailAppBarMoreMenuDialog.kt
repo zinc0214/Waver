@@ -71,6 +71,7 @@ fun MyDetailAppBarMoreMenuDialog(
 fun OtherDetailAppBarMoreMenuDialog(
     dismiss: () -> Unit,
     event: (BucketMore) -> Unit,
+    canLeaveBucket: Boolean,
 ) {
 
     Card(
@@ -89,8 +90,14 @@ fun OtherDetailAppBarMoreMenuDialog(
                 offset = DpOffset(16.dp, 0.dp),
                 properties = PopupProperties(clippingEnabled = false)
             ) {
-                PppUpText(R.string.leaveBucketList) {
-                    event(Other(OtherBucketMenuEvent.GoToLeave))
+                PppUpText(R.string.report) {
+                    event(Other(OtherBucketMenuEvent.GoToReport))
+                }
+
+                if (canLeaveBucket) {
+                    PppUpText(R.string.leaveBucketList) {
+                        event(Other(OtherBucketMenuEvent.GoToLeave))
+                    }
                 }
             }
         }

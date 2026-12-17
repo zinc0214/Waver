@@ -23,10 +23,18 @@ import com.zinc.waver.ui.util.toStringData
 fun bucketDetailResponseToUiModel(
     bucketInfo: DetailInfo,
     profileInfo: ProfileInfo,
-    isMine: Boolean,
-    writerId: String?
+    navigatedIsMine: Boolean,
+    writerId: String?,
+    currentUserId: String
 ): BucketDetailUiInfo {
     val isMineFromServer = bucketInfo.isMine.isYes()
+    val isMineByUserId = currentUserId.isNotBlank() && bucketInfo.userId == currentUserId
+    val isOwnedByMe = isMineFromServer || isMineByUserId || navigatedIsMine
+
+    // 떠나기는 "내가 작성자가 아니고" + "함께하기 멤버에 내가 포함"된 경우에만 노출한다.
+    val canLeaveBucket = !isOwnedByMe && bucketInfo.friendStatusList.orEmpty().any {
+        it.id == currentUserId
+    }
 
     val writerProfileInfoUi = DetailDescType.WriterProfileInfoUi(
         profileImage = profileInfo.imgUrl,
@@ -94,7 +102,8 @@ fun bucketDetailResponseToUiModel(
         memoInfo = if (bucketInfo.memo.isNullOrEmpty()) null else DetailDescType.MemoInfo(bucketInfo.memo!!),
         commentInfo = commentInfo,
         togetherInfo = togetherInfo,
-        isMine = isMineFromServer,
+        isMine = isOwnedByMe,
+        canLeaveBucket = canLeaveBucket,
         isDone = bucketInfo.status == DetailInfo.CompleteStatus.COMPLETE,
         isLike = bucketInfo.isLike.isYes()
     )

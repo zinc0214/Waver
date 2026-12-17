@@ -301,7 +301,12 @@ private fun InternalOpenDetailScreen(
                     }
 
                     DetailAppBarClickEvent.MoreOptionClicked -> {
-                        updateInternalEvent(OpenBucketDetailInternalEvent.MoreDialog(detailInfo.isMine))
+                        updateInternalEvent(
+                            OpenBucketDetailInternalEvent.MoreDialog(
+                                isMine = detailInfo.isMine,
+                                canLeaveBucket = detailInfo.canLeaveBucket
+                            )
+                        )
                     }
                 }
             })
@@ -641,7 +646,7 @@ private fun ShowOptionEvent(
                     updateInternalEvent(OpenBucketDetailInternalEvent.None)
                 }, event = { event ->
                     updateInternalEvent(event)
-                })
+                }, canLeaveBucket = internalEvent.canLeaveBucket)
             }
         }
 

@@ -61,6 +61,7 @@ data class BucketDetailUiInfo(
     val commentInfo: DetailDescType.CommentInfo? = null,
     val togetherInfo: TogetherInfo? = null,
     val isMine: Boolean,
+    val canLeaveBucket: Boolean = false,
     val isDone: Boolean,
     val isLike: Boolean
 ) {

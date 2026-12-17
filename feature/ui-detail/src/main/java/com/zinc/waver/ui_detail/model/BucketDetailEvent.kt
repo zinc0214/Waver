@@ -21,7 +21,10 @@ sealed interface OpenBucketDetailInternalEvent {
     data object None : OpenBucketDetailInternalEvent
 
     // 우상단 더보기 버튼
-    data class MoreDialog(val isMine: Boolean) : OpenBucketDetailInternalEvent
+    data class MoreDialog(
+        val isMine: Boolean,
+        val canLeaveBucket: Boolean
+    ) : OpenBucketDetailInternalEvent
 
     // 멘션 롱클릭 시
     data class CommentOption(val index: Int) : OpenBucketDetailInternalEvent
