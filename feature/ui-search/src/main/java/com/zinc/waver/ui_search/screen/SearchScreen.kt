@@ -1,6 +1,7 @@
 package com.zinc.waver.ui_search.screen
 
 import android.widget.Toast
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.zinc.waver.ui.design.theme.Gray1
 import com.zinc.waver.ui.presentation.component.SearchEditView
 import com.zinc.waver.ui.presentation.component.dialog.ApiFailDialog
 import com.zinc.waver.ui_search.R
@@ -90,6 +92,7 @@ fun SearchScreen(
     ConstraintLayout(
         modifier = Modifier
             .fillMaxSize()
+            .background(Gray1)
             .statusBarsPadding()
     ) {
         val (topAppBar, searchResultView) = createRefs()

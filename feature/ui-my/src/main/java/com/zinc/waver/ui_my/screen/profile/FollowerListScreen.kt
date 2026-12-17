@@ -1,5 +1,6 @@
 package com.zinc.waver.ui_my.screen.profile
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -23,6 +24,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.zinc.common.models.OtherProfileInfo
+import com.zinc.waver.ui.design.theme.Gray1
 import com.zinc.waver.ui.design.theme.Main4
 import com.zinc.waver.ui.presentation.component.RoundChip
 import com.zinc.waver.ui.presentation.component.TitleIconType
@@ -63,6 +65,7 @@ private fun FollowerListScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(Gray1)
             .statusBarsPadding()
     ) {
         TitleView(

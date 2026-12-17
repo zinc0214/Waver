@@ -2,6 +2,7 @@ package com.zinc.waver.ui_search.screen
 
 import android.util.Log
 import android.widget.Toast
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,6 +17,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.zinc.waver.ui.design.theme.Gray1
 import com.zinc.waver.ui_search.component.RecommendListView
 import com.zinc.waver.ui_search.component.RecommendTopBar
 import com.zinc.waver.ui_search.component.SearchRecommendLoading
@@ -54,6 +56,7 @@ fun SearchRecommendScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(Gray1)
             .statusBarsPadding()
     ) {
         RecommendTopBar(

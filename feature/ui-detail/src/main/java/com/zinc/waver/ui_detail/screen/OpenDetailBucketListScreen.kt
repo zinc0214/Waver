@@ -8,6 +8,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -51,6 +52,7 @@ import com.zinc.waver.model.ReportType
 import com.zinc.waver.model.SuccessButtonInfo
 import com.zinc.waver.model.WriteCategoryInfo
 import com.zinc.waver.model.WriteOpenType
+import com.zinc.waver.ui.design.theme.Gray1
 import com.zinc.waver.ui.design.theme.Gray7
 import com.zinc.waver.ui.design.theme.Main4
 import com.zinc.waver.ui.design.util.Keyboard
@@ -286,6 +288,7 @@ private fun InternalOpenDetailScreen(
     Column(
         modifier = Modifier
             .fillMaxHeight()
+            .background(Gray1)
             .statusBarsPadding()
             .imePadding()
             .navigationBarsPadding()

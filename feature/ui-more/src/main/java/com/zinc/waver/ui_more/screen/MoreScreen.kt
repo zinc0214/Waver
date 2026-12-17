@@ -1,5 +1,6 @@
 package com.zinc.waver.ui_more.screen
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -18,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.zinc.waver.ui.design.theme.Gray1
 import com.zinc.waver.ui.design.theme.Gray10
 import com.zinc.waver.ui.presentation.ListPopupView
 import com.zinc.waver.ui.presentation.component.MyText
@@ -65,7 +67,7 @@ fun MoreScreen(
         profileInfo.value = profileInfoAsState
     }
 
-    Column(modifier = modifier.statusBarsPadding()) {
+    Column(modifier = modifier.background(Gray1).statusBarsPadding()) {
         MoreTitleView()
 
         profileInfo.value?.let { info ->

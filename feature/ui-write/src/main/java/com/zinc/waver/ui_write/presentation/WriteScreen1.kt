@@ -6,6 +6,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -51,6 +52,7 @@ import com.zinc.waver.model.WriteOptionsType1.IMAGE
 import com.zinc.waver.model.WriteOptionsType1.MEMO
 import com.zinc.waver.model.WriteTotalInfo
 import com.zinc.waver.model.parseWrite1Info
+import com.zinc.waver.ui.design.theme.Gray1
 import com.zinc.waver.ui.design.util.Keyboard
 import com.zinc.waver.ui.design.util.keyboardAsState
 import com.zinc.waver.ui.presentation.component.ImageSelectBottomScreen
@@ -242,6 +244,7 @@ fun WriteScreen1(
     ModalBottomSheetLayout(
         sheetState = bottomSheetScaffoldState,
         modifier = Modifier
+            .background(Gray1)
             .imePadding()
             .navigationBarsPadding()
             .statusBarsPadding(),

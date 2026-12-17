@@ -107,6 +107,7 @@ fun MyWaveManageScreen(
         Column(
             modifier = modifier
                 .fillMaxSize()
+                .background(Gray1)
                 .statusBarsPadding()
         ) {
             HeaderView(info = info, selectedBadge = selectedBadge) {

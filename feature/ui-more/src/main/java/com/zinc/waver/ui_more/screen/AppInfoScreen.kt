@@ -1,5 +1,6 @@
 package com.zinc.waver.ui_more.screen
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -20,6 +21,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.zinc.waver.model.DialogButtonInfo
+import com.zinc.waver.ui.design.theme.Gray1
 import com.zinc.waver.ui.design.theme.Gray7
 import com.zinc.waver.ui.design.theme.Main4
 import com.zinc.waver.ui.presentation.component.MyText
@@ -62,6 +64,7 @@ fun AppInfoScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(Gray1)
             .statusBarsPadding()
     ) {
         AppInfoTitle {

@@ -7,6 +7,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Arrangement
@@ -42,6 +43,7 @@ import com.zinc.waver.model.WriteOptionsType2.TAG.getFriendsEnableType
 import com.zinc.waver.model.WriteTotalInfo
 import com.zinc.waver.model.parseUIBucketListInfo
 import com.zinc.waver.model.parseWrite1Info
+import com.zinc.waver.ui.design.theme.Gray1
 import com.zinc.waver.ui.presentation.component.dialog.ApiFailDialog
 import com.zinc.waver.ui.presentation.component.gridItems
 import com.zinc.waver.ui.presentation.model.ActionWithActivity
@@ -215,6 +217,7 @@ fun WriteScreen2(
         ConstraintLayout(
             modifier = modifier
                 .fillMaxSize()
+                .background(Gray1)
                 .statusBarsPadding()
         ) {
             WriteScreen2ContentView(

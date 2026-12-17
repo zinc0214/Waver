@@ -1,5 +1,6 @@
 package com.zinc.waver.ui_my.screen.alarm
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -16,6 +17,7 @@ import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.zinc.waver.ui.design.theme.Gray1
 import com.zinc.waver.ui_my.model.AlarmClickEvent
 import com.zinc.waver.ui_my.viewModel.AlarmViewModel
 
@@ -33,6 +35,7 @@ fun AlarmScreen(
 
     Column(modifier = Modifier
         .fillMaxSize()
+        .background(Gray1)
         .statusBarsPadding()) {
         AlarmTitle {
             onBackPressed()

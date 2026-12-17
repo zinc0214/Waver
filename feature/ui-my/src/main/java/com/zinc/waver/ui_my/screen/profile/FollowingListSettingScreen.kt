@@ -1,5 +1,6 @@
 package com.zinc.waver.ui_my.screen.profile
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -28,6 +29,7 @@ import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.zinc.common.models.OtherProfileInfo
+import com.zinc.waver.ui.design.theme.Gray1
 import com.zinc.waver.ui.design.theme.Gray4
 import com.zinc.waver.ui.design.theme.Gray9
 import com.zinc.waver.ui.presentation.component.RoundChip
@@ -95,6 +97,7 @@ private fun FollowingListSettingScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(Gray1)
             .statusBarsPadding()
     ) {
         TitleView(
