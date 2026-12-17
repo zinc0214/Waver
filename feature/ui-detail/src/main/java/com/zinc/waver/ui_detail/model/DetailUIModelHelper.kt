@@ -13,9 +13,9 @@ import com.zinc.waver.model.TogetherMember
 import com.zinc.waver.model.WriteCategoryInfo
 import com.zinc.waver.model.WriteFriend
 import com.zinc.waver.model.WriteKeyWord
-import com.zinc.waver.model.WriteOpenType
 import com.zinc.waver.model.WriteOption1Info
 import com.zinc.waver.model.WriteTotalInfo
+import com.zinc.waver.model.toWriteOpenType
 import com.zinc.waver.ui.util.parseWithDday
 import com.zinc.waver.ui.util.toLocalData
 import com.zinc.waver.ui.util.toStringData
@@ -93,7 +93,7 @@ fun bucketDetailResponseToUiModel(
     }
     return BucketDetailUiInfo(
         bucketId = bucketInfo.id,
-        writeOpenType = WriteOpenType.PUBLIC, // TODO : 변경필요
+        writeOpenType = bucketInfo.exposureStatus.toWriteOpenType(),
         imageInfo = if (bucketInfo.images.isNullOrEmpty()) null else DetailDescType.ImageInfo(
             bucketInfo.images!!
         ),

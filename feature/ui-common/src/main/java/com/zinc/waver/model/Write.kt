@@ -250,7 +250,7 @@ fun DetailInfo.toUpdateUiModel(
     isForUpdate = true
 )
 
-private fun DetailInfo.ExposureStatus.toWriteOpenType(): WriteOpenType {
+fun DetailInfo.ExposureStatus.toWriteOpenType(): WriteOpenType {
     return when (this) {
         DetailInfo.ExposureStatus.PUBLIC,
         DetailInfo.ExposureStatus.FOLLOWER -> WriteOpenType.PUBLIC
