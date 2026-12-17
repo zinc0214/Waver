@@ -171,7 +171,7 @@ private fun HeaderView(info: MyWaverTotalInfo, selectedBadge: MyBadge?, onBackPr
 
         Image(
             painter = rememberAsyncImagePainter(
-                model = currentBadgeInfo?.imgUrl, // TODO : 이미지로 변경 필요
+                model = currentBadgeInfo?.imgUrl,
                 placeholder = painterResource(CommonR.drawable.badge_placeholder),
                 error = painterResource(CommonR.drawable.badge_placeholder)
             ),
