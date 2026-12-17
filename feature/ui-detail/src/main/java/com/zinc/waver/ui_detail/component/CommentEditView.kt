@@ -91,8 +91,8 @@ fun CommentEditView(
         return false
     }
 
-    // 멘션을 완전히 삭제하고 새로운 텍스트를 반환
-    fun deleteMention(text: String, cursorPosition: Int): String {
+    // 멘션을 완전히 삭제하고 새로운 텍스트와 삭제된 위치(커서 위치)를 반환
+    fun deleteMention(text: String, cursorPosition: Int): Pair<String, Int> {
         var startIndex = 0
         while (startIndex < text.length) {
             val atIndex = text.indexOf("@", startIndex)
@@ -102,11 +102,11 @@ fun CommentEditView(
             if (cursorPosition > atIndex && cursorPosition <= endIndex) {
                 val beforeMention = if (atIndex > 0) text.substring(0, atIndex) else ""
                 val afterMention = if (endIndex < text.length) text.substring(endIndex) else ""
-                return beforeMention + afterMention.trimStart()
+                return (beforeMention + afterMention.trimStart()) to atIndex
             }
             startIndex = endIndex + 1
         }
-        return text
+        return text to cursorPosition
     }
 
     // 멘션된 텍스트를 파란색으로 강조하는 함수
@@ -319,11 +319,11 @@ fun CommentEditView(
                                         ) && isDeleting
                                     ) {
                                         // 삭제 시도한 경우 멘션 전체 삭제
-                                        val newText =
+                                        val (newText, deletedIndex) =
                                             deleteMention(textFieldValue.text, oldCursorPosition)
                                         textFieldValue = TextFieldValue(
-                                            text = newText,
-                                            selection = TextRange(newText.length) // TODO : 이거 원래는 삭제된 위치로 보내야함... 하...
+                                            annotatedString = createAnnotatedString(newText),
+                                            selection = TextRange(deletedIndex.coerceIn(0, newText.length))
                                         )
                                         onCommentChanged(newText)
                                         showMentionPopup = false
@@ -334,12 +334,7 @@ fun CommentEditView(
 
                                         onCommentChanged(newValue.text)
 
-                                        // 입력이 완료된 후 AnnotatedString 적용
-                                        if (newValue.composition != null) {
-                                            // 조합 중인 텍스트가 있으면 하이라이팅하지 않음
-                                            // TODO : 이러면 입력 중에 하이라이팅이 아예 안먹는 문제가 있음 어케 해야되누...
-                                            return@MyTextField
-                                        }
+                                        // 조합 중에도 스타일만 바꾸고 composition 은 유지하므로 하이라이팅 적용
                                         textFieldValue = textFieldValue.copy(
                                             annotatedString = createAnnotatedString(newValue.text)
                                         )

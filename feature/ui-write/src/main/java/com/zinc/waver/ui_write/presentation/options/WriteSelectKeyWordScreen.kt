@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,7 +39,6 @@ import com.zinc.waver.ui_write.presentation.WriteAppBar
 import com.zinc.waver.ui_write.presentation.WriteAppBarClickEvent
 import com.zinc.waver.ui_common.R as CommonR
 
-// TODO : 스크롤 액션 수정 필요
 @Composable
 fun WriteSelectKeyWordScreen(
     closeClicked: () -> Unit,
@@ -49,7 +49,11 @@ fun WriteSelectKeyWordScreen(
 
     val updateKeyWords = remember { mutableStateOf(selectedKeyWords) }
     val scrollState = rememberLazyListState()
-    val isShowDivider = scrollState.firstVisibleItemIndex == 1
+    val isShowDivider by remember {
+        derivedStateOf {
+            scrollState.firstVisibleItemIndex > 0 || scrollState.firstVisibleItemScrollOffset > 0
+        }
+    }
 
     Column(
         modifier = Modifier

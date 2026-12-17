@@ -365,7 +365,6 @@ private fun WriteScreen2ContentView(
                             WriteOption1Info.Images(newImage)
                         )
                         goToBack(writeTotalInfo.copy(options = optionUpdate))
-                        // TODO : 이미지
                     }
 
                     WriteAppBarClickEvent.NextClicked -> {
