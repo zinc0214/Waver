@@ -212,7 +212,11 @@ class WriteBucketListViewModel @Inject constructor(
         viewModelScope.launch(ceh(_userLimitInfo, UserLimitInfo.NONE)) {
             val response = checkUserLimitUseCase.invoke()
             _userLimitInfo.value = if (response.success) {
-                preferenceDataStoreModule.setPremiumHint(response.data.isPremium)
+                // 서버가 아직 구독을 반영하기 전일 수 있으므로, true 일 때만 힌트를 올린다.
+                // false 로 내리면 구독 직후 로컬에서 저장한 값이 덮어써진다.
+                if (response.data.isPremium) {
+                    preferenceDataStoreModule.setPremiumHint(true)
+                }
                 response.data
             } else {
                 UserLimitInfo.NONE
