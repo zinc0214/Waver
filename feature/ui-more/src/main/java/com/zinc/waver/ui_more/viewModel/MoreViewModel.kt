@@ -142,7 +142,10 @@ class MoreViewModel @Inject constructor(
             }.onSuccess { response ->
                 if (response.success) {
                     premiumByServer = response.data.premiumStatus == ProfileInfo.PremiumStatus.ACTIVE
-                    preferenceDataStoreModule.setPremiumHint(premiumByServer)
+                    // 서버가 아직 구독을 반영하기 전일 수 있으므로, true 일 때만 힌트를 올린다.
+                    if (premiumByServer) {
+                        preferenceDataStoreModule.setPremiumHint(true)
+                    }
                 }
                 publishPremiumState()
             }.onFailure {
