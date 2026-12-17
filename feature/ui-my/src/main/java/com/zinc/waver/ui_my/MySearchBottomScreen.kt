@@ -277,7 +277,7 @@ private fun SearchResultView(
         if (result.second.all { item -> item is UICategoryInfo }) {
             val items = result.second as List<UICategoryInfo>
             CategoryListView(items) {
-                clickEvent.invoke(MySearchClickEvent.CategoryItemClicked(it.toString()))
+                clickEvent.invoke(MySearchClickEvent.CategoryItemClicked(it))
             }
         }
     } else {

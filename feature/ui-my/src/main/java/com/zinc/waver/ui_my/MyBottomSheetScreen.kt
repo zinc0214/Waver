@@ -41,7 +41,6 @@ fun FilterBottomView(
             )
         }
 
-        is MyTabType.CHALLENGE -> TODO()
         else -> {
             // Do Nothing
         }

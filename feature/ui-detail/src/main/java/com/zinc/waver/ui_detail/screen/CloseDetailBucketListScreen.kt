@@ -141,7 +141,6 @@ fun CloseDetailScreen(
                             }
 
                             is GoalCountUpdateEvent.CountUpdate -> {
-                                // Todo : ViewModel Update!
                                 viewModel.requestGoalCountUpdate(it.count)
                                 goalCountUpdatePopUpShowed.value = false
                             }

@@ -578,7 +578,9 @@ private fun ShowOptionEvent(
             )
         }
 
-        OpenBucketDetailInternalEvent.CommentTagListDialog -> TODO()
+        OpenBucketDetailInternalEvent.CommentTagListDialog -> {
+            // 태그 목록 다이얼로그는 사용하지 않음 (이벤트 발생처 없음)
+        }
 
         is OpenBucketDetailInternalEvent.CommentOption -> {
             val commenter = commentList[internalEvent.index]

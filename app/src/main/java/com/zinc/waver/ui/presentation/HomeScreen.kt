@@ -504,7 +504,7 @@ private fun handleMySearchEvent(
         }
 
         is MySearchClickEvent.CategoryItemClicked -> {
-            // TODO: 다음은 여기하자!!!!
+            appState.navigateToCategoryBucketList(event.info, nav)
         }
 
         is MySearchClickEvent.CloseClicked -> {

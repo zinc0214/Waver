@@ -140,6 +140,6 @@ sealed interface MyPagerClickEvent {
 sealed class MySearchClickEvent {
     object CloseClicked : MySearchClickEvent()
     data class BucketItemClicked(val id: String, val isPrivate: Boolean) : MySearchClickEvent()
-    data class CategoryItemClicked(val id: String) : MySearchClickEvent()
+    data class CategoryItemClicked(val info: UICategoryInfo) : MySearchClickEvent()
 }
 
